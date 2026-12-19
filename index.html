@@ -21,21 +21,16 @@
         </p>
 
         <p>
-          I am a CS undergrad @ SRMIST interested in deep AI work.
-          Most of what I do involves implementing and probing research ideas.
-          I am drawn to architecting systems that move toward general intelligence.
-        </p>
-
-        <p>
-          I enjoy tackling scientific and applied problems.
+          I am a CS undergrad @ SRMIST focused on mechanistic interpretability, agent attribution, and model evaluation.
+          Most of my work involves activation steering, behavioural probing, post-training, and building falsifiable experiments on language models and agents.
         </p>
 
         <p style="text-align:center">
-          <a href="mailto:sr5767@srmist.edu.in">Email</a> &nbsp;/&nbsp;
+          <a href="mailto:siddharth00867@gmail.com">Email</a> &nbsp;/&nbsp;
           <a href="https://github.com/Sid00867">GitHub</a> &nbsp;/&nbsp;
           <a href="https://www.linkedin.com/in/siddharth-r-7a298632a/">LinkedIn</a> &nbsp;/&nbsp;
           <a href="data/CV.pdf">CV</a> &nbsp;/&nbsp;
-          <a href="blog.html">Blog</a>
+          <a href="#writing">Writing</a>
         </p>
       </td>
 
@@ -69,12 +64,12 @@
         <img src="images/uigalway-logo.png" width="100%" style="border-radius:4px;max-width:120px;">
       </td>
       <td style="padding:18px;width:72%;vertical-align:middle">
-        <b>Research Intern</b>
-        <p style="margin:5px 0 8px 0;">
-          University of Ireland Galway
+        <b>Research Intern (Remote)</b>
+        <p style="margin:5px 0 8px 0;color:#9aa4b2;">
+          University of Galway &nbsp;&middot;&nbsp; May &ndash; Aug 2026
         </p>
         <p style="margin:0;">
-          Working on agents and predictive modelling.
+          Built autonomous multi-agent systems for constructing, maintaining, and self-repairing digital twins under degraded telemetry and sensor faults. Resulting manuscript submitted to <em>Advanced Engineering Informatics</em> (Elsevier), 2026.
         </p>
       </td>
     </tr>
@@ -92,16 +87,98 @@
 
     <tr>
       <td style="padding:18px;width:28%;vertical-align:middle">
+        <div style="background:#14171c;border:1px solid #2a2e36;border-radius:6px;padding:18px 14px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#f2a365;font-weight:700;">Apart Research</div>
+          <div style="font-size:18px;font-weight:700;color:#f0f0f0;margin:6px 0 4px 0;">LITMUS</div>
+          <div style="font-size:12px;color:#8b949e;">Agent Attribution</div>
+        </div>
+      </td>
+      <td style="padding:18px;width:72%;vertical-align:middle">
+        <b>LITMUS: Live Interaction Testing for Agent Attribution</b>
+        <p style="margin:4px 0 8px 0;color:#9aa4b2;font-size:13px;">
+          <b>Apart Research</b> &mdash; <em>Rogue AI: Early Warning &amp; Attribution Hackathon</em> &nbsp;&middot;&nbsp; Dec 2026
+        </p>
+        <p style="margin:6px 0 8px 0;">
+          Built a host-side behavioural probing framework to classify whether a live agent session is autonomous, human-steered, or hijacked, evolving application-specific probes offline and routing them by expected information gain. Reached <b>82.5% held-out macro-F1</b> across models and environments, catching <b>87.5%</b> of deliberately evasive agents with none misclassified as human-steered.
+        </p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:18px;width:28%;vertical-align:middle">
+        <div style="background:#14171c;border:1px solid #2a2e36;border-radius:6px;padding:18px 14px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#6aa9ff;font-weight:700;">Lexsi Labs</div>
+          <div style="font-size:16px;font-weight:700;color:#f0f0f0;margin:6px 0 4px 0;">Activation Steering</div>
+          <div style="font-size:12px;color:#8b949e;">Projection vs. Addition</div>
+        </div>
+      </td>
+      <td style="padding:18px;width:72%;vertical-align:middle">
+        <b>Subspace vs. Single-Vector Activation Steering</b>
+        <p style="margin:4px 0 8px 0;color:#9aa4b2;font-size:13px;">
+          <b>Lexsi Labs AI Safety Hackathon</b> &nbsp;&middot;&nbsp; Nov 2026
+        </p>
+        <p style="margin:6px 0 8px 0;">
+          Investigated whether multi-dimensional PCA subspaces beat single difference-in-means steering vectors, and falsified the hypothesis once matched to the same per-layer activation shift: the geometric operator (projection vs. addition) drives alignment gains more than subspace rank. Projecting out the refusal direction cut false refusals from <b>70.5% to 14.8%</b> while keeping harmful-request refusal intact.
+        </p>
+        <p style="margin:0;">
+          <a href="steering.html">Results Writeup</a> &nbsp;/&nbsp;
+          <a href="https://github.com/Sid00867/tiny-aya-subspace-steering">Code</a>
+        </p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:18px;width:28%;vertical-align:middle">
+        <div style="background:#14171c;border:1px solid #2a2e36;border-radius:6px;padding:18px 14px;text-align:center;">
+          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#6aa9ff;font-weight:700;">SOB #1</div>
+          <div style="font-size:16px;font-weight:700;color:#f0f0f0;margin:6px 0 4px 0;">tiny-extract-0.8b</div>
+          <div style="font-size:12px;color:#8b949e;">System 1 Extraction</div>
+        </div>
+      </td>
+      <td style="padding:18px;width:72%;vertical-align:middle">
+        <b>tiny-extract-0.8b: &ldquo;System 1&rdquo; Structured Extraction</b>
+        <p style="margin:4px 0 8px 0;color:#9aa4b2;font-size:13px;">
+          SFT + GRPO Post-Training &nbsp;&middot;&nbsp; Dec 2026
+        </p>
+        <p style="margin:6px 0 8px 0;">
+          Post-trained a compact multimodal model via full-parameter SFT and verifiable-reward GRPO on a single GPU for under <b>$20</b> as a fast, low-latency &ldquo;System 1&rdquo; extraction engine. <b>Topped the Structured Output Benchmark (SOB) leaderboard</b> with <b>100%</b> text JSON parseability.
+        </p>
+        <p style="margin:0;">
+          <a href="tiny-extract.html">Results Writeup</a> &nbsp;/&nbsp;
+          <a href="https://github.com/Sid00867/tiny-extract-0.8b">Code</a> &nbsp;/&nbsp;
+          <a href="https://huggingface.co/spaces/JigsawStack/sob">SOB Leaderboard</a>
+        </p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:18px;width:28%;vertical-align:middle">
         <img src="images/sycophancy-thumb.png" width="100%" style="border-radius:4px;">
       </td>
       <td style="padding:18px;width:72%;vertical-align:middle">
         <b>Probing &amp; Steering Sycophancy in LLMs</b>
         <p style="margin:10px 0 8px 0;">
-          Mechanistic analysis and causal activation steering of opinion mirroring in Qwen2.5-7B across Anthropic's multi-domain evals. Discovered the Layer Paradox (Layer 15 linear classification peak vs. Layer 17 causal control bottleneck) and 5&times; multi-layer compounding.
+          Mechanistic analysis and causal activation steering of opinion mirroring in Qwen2.5-7B across Anthropic's multi-domain evals. Found that the peak linear-probe layer is not the causal steering bottleneck, and cut sycophancy from <b>100% to 33%</b> via multi-layer steering with no overcorrection.
         </p>
         <p style="margin:0;">
-          <a href="blog.html">Blog Post</a> &nbsp;/&nbsp;
+          <a href="blog.html">Writeup</a> &nbsp;/&nbsp;
           <a href="https://github.com/Sid00867/sycophancy-activation-steering-qwen">Code &amp; Benchmark</a>
+        </p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:18px;width:28%;vertical-align:middle">
+        <img src="images/dreamer.png" width="100%" style="border-radius:4px;">
+      </td>
+      <td style="padding:18px;width:72%;vertical-align:middle">
+        <b>Dreamer World Model</b>
+        <p style="margin:10px 0 8px 0;">
+          DreamerV1 world model implemented from scratch in PyTorch on Gridworld tasks, paired with a failure-mode analysis showing why continuous-space world models break in discrete environments.
+        </p>
+        <p style="margin:0;">
+          <a href="https://github.com/Sid00867/Dreamer-World-Model">Code</a> &nbsp;/&nbsp;
+          <a href="https://medium.com/@siddhartharduino/planning-by-dreaming-why-dreamerv1-breaks-in-simple-worlds-64ef14acd82a">Article</a>
         </p>
       </td>
     </tr>
@@ -118,22 +195,6 @@
         </p>
         <p style="margin:0;">
           <a href="https://github.com/Sid00867/Paper2Brain">Code</a>
-        </p>
-      </td>
-    </tr>
-
-    <tr>
-      <td style="padding:18px;width:28%;vertical-align:middle">
-        <img src="images/dreamer.png" width="100%" style="border-radius:4px;">
-      </td>
-      <td style="padding:18px;width:72%;vertical-align:middle">
-        <b>Dreamer World Model</b>
-        <p style="margin:10px 0 8px 0;">
-          DreamerV1 world model implementation on Gridworld tasks, based on
-          <em>Dream to Control</em> (Hafner et al., 2019).
-        </p>
-        <p style="margin:0;">
-          <a href="https://github.com/Sid00867/Dreamer-World-Model">Code</a>
         </p>
       </td>
     </tr>
@@ -170,21 +231,33 @@
     </tr>
   </table>
 
-  <!-- Misc -->
-  <table style="width:100%;max-width:800px;margin:auto;">
+  <!-- Writing & Misc -->
+  <table id="writing" style="width:100%;max-width:800px;margin:auto;">
     <tr>
       <td style="padding:18px;vertical-align:middle">
-        <h2>Misc</h2>
+        <h2>Writing &amp; Misc</h2>
 
         <p style="margin:10px 0 6px 0;">
-          <a href="https://medium.com/@siddhartharduino/planning-by-dreaming-why-dreamerv1-breaks-in-simple-worlds-64ef14acd82a">
-            Article — Planning by Dreaming: Why DreamerV1 Breaks in Simple Worlds
+          <a href="tiny-extract.html">
+            Writeup &mdash; tiny-extract-0.8b: Fast &ldquo;System 1&rdquo; Structured Extraction (SOB #1)
           </a>
         </p>
 
-        <p style="margin:0;">
-          <a href="https://github.com/Sid00867/Stanford-CS229-Assignments">
-            Coursework — Stanford CS229
+        <p style="margin:10px 0 6px 0;">
+          <a href="steering.html">
+            Writeup &mdash; Subspace vs. Single-Vector Activation Steering (Lexsi Labs AI Safety Hackathon)
+          </a>
+        </p>
+
+        <p style="margin:10px 0 6px 0;">
+          <a href="blog.html">
+            Writeup &mdash; Teaching a 7B Model to Stop Being a Shameless Yes-Man (Sycophancy Steering)
+          </a>
+        </p>
+
+        <p style="margin:10px 0 6px 0;">
+          <a href="https://medium.com/@siddhartharduino/planning-by-dreaming-why-dreamerv1-breaks-in-simple-worlds-64ef14acd82a">
+            Article &mdash; Planning by Dreaming: Why DreamerV1 Breaks in Simple Worlds
           </a>
         </p>
       </td>

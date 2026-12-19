@@ -1,0 +1,125 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>tiny-extract-0.8b: System 1 Structured Extraction | Siddharth</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Siddharth">
+  <meta name="description" content="Post-training a 0.8B multimodal model with SFT and GRPO for fast System 1 structured JSON extraction, topping the Structured Output Benchmark (SOB) leaderboard on under $20 of compute.">
+
+  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+
+<body>
+  <div class="blog-container">
+
+    <div class="blog-nav">
+      <div>
+        <a href="index.html">&larr; Back to Portfolio</a>
+      </div>
+      <div>
+        <a href="https://github.com/Sid00867">GitHub</a> &nbsp;/&nbsp;
+        <a href="https://github.com/Sid00867/tiny-extract-0.8b">Repo</a> &nbsp;/&nbsp;
+        <a href="https://huggingface.co/spaces/JigsawStack/sob">SOB Leaderboard</a>
+      </div>
+    </div>
+
+    <header>
+      <h1 class="blog-title">tiny-extract-0.8b: &ldquo;System 1&rdquo; Structured Extraction</h1>
+      <p style="font-size: 16px; color: #a0aec0; margin: 4px 0 16px 0; font-style: italic;">
+        Topping the Structured Output Benchmark (SOB) leaderboard on a single GPU for under $20
+      </p>
+
+      <div class="blog-meta">
+        <span>December 2026</span> &nbsp;&bull;&nbsp;
+        <span>Post-Training &amp; RL</span> &nbsp;&bull;&nbsp;
+        <span>Siddharth</span>
+        <div style="margin-top: 10px;">
+          <span class="blog-tag">Post-Training</span>
+          <span class="blog-tag">SFT + GRPO</span>
+          <span class="blog-tag">System 1 Extraction</span>
+          <span class="blog-tag">SOB Leaderboard</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="blog-content">
+
+      <p>
+        Production agent pipelines burn enormous latency and compute routing routine JSON extraction tasks to frontier reasoning models. <strong>tiny-extract-0.8b</strong> tests the opposite idea: a compact <code>0.8B</code> multimodal model specialized via full-parameter SFT and verifiable-reward GRPO to act as a fast, reliable <strong>&ldquo;System 1&rdquo; extraction engine</strong> across text, image, and audio.
+      </p>
+
+      <div class="blog-callout">
+        <strong>Headline Result:</strong> Trained and evaluated on a single 48 GB L40S GPU for <strong>under $20 total compute</strong>, <code>tiny-extract-0.8b</code> <strong>topped the Structured Output Benchmark (SOB) leaderboard</strong> and hit <strong>100% strict text JSON parseability</strong>.
+      </div>
+
+      <h2>Training Pipeline</h2>
+      <ol>
+        <li><strong>Data Curation:</strong> Deduplicated, cleaned, and balanced multimodal schema-extraction pairs across text, image, and audio.</li>
+        <li><strong>Full-Parameter SFT (2 epochs):</strong> Fine-tuned <code>Qwen/Qwen3.5-0.8B</code> (full LM unfrozen, modality encoders frozen) with cosine learning-rate decay and per-modality validation tracking (~2 hours).</li>
+        <li><strong>Lean GRPO (100 steps):</strong> Initialized from the best SFT checkpoint and optimized a verifiable reward combining JSON parseability, strict JSON-Schema compliance, and leaf-value accuracy using <code>vLLM</code> colocate rollouts (75 minutes).</li>
+      </ol>
+
+      <h2>Evaluation Summary</h2>
+      <p>
+        Evaluated with greedy decoding on 663 held-out records (500 text, 105 image, 58 audio):
+      </p>
+
+      <table class="blog-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Strict Parse</th>
+            <th>Strict Schema</th>
+            <th>Leaf Acc (CS)</th>
+            <th>Exact Match (CS)</th>
+            <th>Truncations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SFT (2 epochs)</strong></td>
+            <td>95.32%</td>
+            <td>92.16%</td>
+            <td>51.94%</td>
+            <td>37.86%</td>
+            <td>24</td>
+          </tr>
+          <tr>
+            <td><strong>SFT + GRPO (100 steps)</strong></td>
+            <td><strong>96.08%</strong></td>
+            <td><strong>93.21%</strong></td>
+            <td><strong>52.29%</strong></td>
+            <td><strong>38.16%</strong></td>
+            <td><strong>18</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Key Takeaways</h2>
+      <ul>
+        <li><strong>Small models match frontier JSON reliability on text:</strong> Full-parameter SFT reaches <strong>100%</strong> strict text JSON parseability, making sub-billion models viable for low-latency System 1 extraction.</li>
+        <li><strong>Verifiable RL fixes the hardest modality:</strong> Just 100 steps of GRPO improved every overall metric, with the largest jump on audio—lifting strict parse from <strong>60.3% &rarr; 70.7%</strong> and curbing runaway generations.</li>
+      </ul>
+
+      <p style="text-align: center; margin: 32px 0;">
+        <a href="https://github.com/Sid00867/tiny-extract-0.8b" style="background-color: #21262d; border: 1px solid #30363d; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 15px; margin-right: 10px;">
+          &rarr; View Repository on GitHub
+        </a>
+        <a href="https://huggingface.co/spaces/JigsawStack/sob" style="background-color: #21262d; border: 1px solid #30363d; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 15px;">
+          &rarr; SOB Leaderboard
+        </a>
+      </p>
+
+    </article>
+
+    <footer style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #2a2e36; text-align: center; color: #8b949e; font-size: 13px;">
+      <p>&copy; 2026 Siddharth.</p>
+      <p><a href="index.html">&larr; Back to Portfolio</a> &nbsp;&bull;&nbsp; <a href="mailto:siddharth00867@gmail.com">Email</a> &nbsp;&bull;&nbsp; <a href="https://github.com/Sid00867">GitHub</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>

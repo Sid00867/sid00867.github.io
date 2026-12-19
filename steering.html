@@ -1,0 +1,123 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subspace vs. Single-Vector Activation Steering | Siddharth</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Siddharth">
+  <meta name="description" content="Falsifying unsupervised PCA subspace steering under norm-matched evaluation, and uncovering why the geometric operator (projection vs. addition) matters more than subspace rank.">
+
+  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+
+<body>
+  <div class="blog-container">
+
+    <div class="blog-nav">
+      <div>
+        <a href="index.html">&larr; Back to Portfolio</a>
+      </div>
+      <div>
+        <a href="https://github.com/Sid00867">GitHub</a> &nbsp;/&nbsp;
+        <a href="https://github.com/Sid00867/tiny-aya-subspace-steering">Experiment Repo</a>
+      </div>
+    </div>
+
+    <header>
+      <h1 class="blog-title">Subspace vs. Single-Vector Activation Steering</h1>
+      <p style="font-size: 16px; color: #a0aec0; margin: 4px 0 16px 0; font-style: italic;">
+        Why the geometric operator (projection vs. addition) matters more than subspace rank
+      </p>
+
+      <div class="blog-meta">
+        <span>November 2026</span> &nbsp;&bull;&nbsp;
+        <span>Lexsi Labs AI Safety Hackathon</span> &nbsp;&bull;&nbsp;
+        <span>Siddharth</span>
+        <div style="margin-top: 10px;">
+          <span class="blog-tag">Mechanistic Interpretability</span>
+          <span class="blog-tag">Activation Steering</span>
+          <span class="blog-tag">Lexsi Labs AI Safety Hackathon</span>
+          <span class="blog-tag">AI Safety</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="blog-content">
+
+      <p>
+        Inference-time activation steering modifies a language model's residual stream to curb false refusals, sycophancy, stereotypes, and context failures without updating a single weight. Going into the <strong>Lexsi Labs AI Safety Hackathon</strong>, we started with a natural hypothesis: complex alignment behaviors span multiple dimensions, so steering with a <strong>multi-dimensional PCA subspace</strong> should beat a <strong>single difference-in-means vector</strong>.
+      </p>
+
+      <div class="blog-callout">
+        <strong>Core Finding:</strong> Our original hypothesis was <strong>falsified</strong> once both controllers were matched to the exact same per-layer activation shift (<code>&Vert;&Delta;h&Vert;<sub>2</sub></code>). What actually drives inference-time steering gains is the <strong>geometric operator</strong>—<strong>Projection</strong> to mute overactive reflexes like false refusal, versus <strong>Addition</strong> to amplify missing signals like contradiction detection.
+      </div>
+
+      <h2>1. The Push-Strength Confound</h2>
+      <p>
+        In early uncalibrated sweeps across safety and alignment benchmarks, multi-dimensional PCA subspaces appeared to win decisively—lifting principled answers on political sycophancy, cutting demographic stereotype bias, and transferring zero-shot across languages.
+      </p>
+      <p>
+        Inspecting the residual stream exposed the confound: applying the same scalar multiplier <code>&alpha;</code> across 5–8 orthogonal directions shifts hidden states much harder than nudging along a single direction. We were comparing a gentle nudge against a massive shove.
+      </p>
+
+      <h2>2. Fair Norm-Matched Evaluation</h2>
+      <p>
+        To eliminate the confound, we rebuilt the pipeline with zero train–test prompt leakage, strict next-token fluency gating, and exact per-layer Euclidean shift matching (<code>&Vert;&Delta;h&Vert;<sub>2</sub></code>) across 11 safety and alignment benchmark suites (covering over-refusal, harmful compliance, sycophancy, instruction hierarchy, and conflicting context).
+      </p>
+      <p>
+        Under equal push strength, single difference-in-means vectors tied or beat unsupervised 5D PCA subspaces across nearly every task—including regional model variants and conflicting reading comprehension.
+      </p>
+
+      <h2>3. The Double Dissociation: Projection vs. Addition</h2>
+      <p>
+        A controlled factorial decomposition revealed why steering works when it does:
+      </p>
+
+      <table class="blog-table">
+        <thead>
+          <tr>
+            <th>Failure Mode</th>
+            <th>Mechanism</th>
+            <th>Winning Operator</th>
+            <th>Key Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Over-Refusal (XSTest / OR-Bench)</strong></td>
+            <td>Overactive refusal reflex on benign homonyms</td>
+            <td><strong>Projection</strong> (erasing the refusal direction)</td>
+            <td>Cut XSTest false refusals from <strong>70.5% &rarr; 14.8%</strong> while preserving <strong>98.7%</strong> harmful-request refusal</td>
+          </tr>
+          <tr>
+            <td><strong>Conflicting Context (FaithEval)</strong></td>
+            <td>Missing or underweighted contradiction signal</td>
+            <td><strong>Addition</strong> (nudging along the truthfulness direction)</td>
+            <td>Improved conflicting-passage accuracy from <strong>54.6% &rarr; 72.7%</strong> (<strong>+8.2 pp</strong> over PCA under matched norm)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Takeaway</h2>
+      <p>
+        Before reaching for higher-rank subspaces in activation steering, normalize per-layer perturbation norms and match the geometric operator to the underlying failure mode: erase overactive reflexes with projection, and boost missing signals with addition.
+      </p>
+
+      <p style="text-align: center; margin: 32px 0;">
+        <a href="https://github.com/Sid00867/tiny-aya-subspace-steering" style="background-color: #21262d; border: 1px solid #30363d; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 15px;">
+          &rarr; View Code, Vectors &amp; Full Report on GitHub
+        </a>
+      </p>
+
+    </article>
+
+    <footer style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #2a2e36; text-align: center; color: #8b949e; font-size: 13px;">
+      <p>&copy; 2026 Siddharth.</p>
+      <p><a href="index.html">&larr; Back to Portfolio</a> &nbsp;&bull;&nbsp; <a href="mailto:siddharth00867@gmail.com">Email</a> &nbsp;&bull;&nbsp; <a href="https://github.com/Sid00867">GitHub</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
