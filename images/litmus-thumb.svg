@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#1b2230"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6aa9ff"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f2a365"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#56d364"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect width="360" height="220" rx="8" fill="url(#bg1)" stroke="#2a3140" stroke-width="1.5"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#232a38" stroke-width="0.7" opacity="0.7">
+    <line x1="0" y1="55" x2="360" y2="55"/>
+    <line x1="0" y1="110" x2="360" y2="110"/>
+    <line x1="0" y1="165" x2="360" y2="165"/>
+    <line x1="90" y1="0" x2="90" y2="220"/>
+    <line x1="180" y1="0" x2="180" y2="220"/>
+    <line x1="270" y1="0" x2="270" y2="220"/>
+  </g>
+
+  <!-- Title bar -->
+  <text x="16" y="24" fill="#f2a365" font-family="Lato, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1">LITMUS · AGENT ATTRIBUTION</text>
+
+  <!-- Left: Live Session node -->
+  <rect x="16" y="68" width="84" height="62" rx="6" fill="#1e2533" stroke="#3b475e" stroke-width="1.2"/>
+  <text x="58" y="92" text-anchor="middle" fill="#e6edf3" font-family="Lato, Segoe UI, sans-serif" font-size="11" font-weight="700">Live Agent</text>
+  <text x="58" y="107" text-anchor="middle" fill="#8b949e" font-family="Lato, Segoe UI, sans-serif" font-size="9.5">Session Stream</text>
+  <!-- Mini waveform inside -->
+  <polyline points="28,120 38,116 46,122 55,113 64,121 73,115 86,119" fill="none" stroke="#6aa9ff" stroke-width="1.4"/>
+
+  <!-- Arrow to EIG Router -->
+  <line x1="100" y1="99" x2="132" y2="99" stroke="#6aa9ff" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+
+  <!-- Center: EIG Probe Router -->
+  <rect x="135" y="58" width="90" height="82" rx="7" fill="#1a273b" stroke="#6aa9ff" stroke-width="1.5"/>
+  <text x="180" y="81" text-anchor="middle" fill="#6aa9ff" font-family="Lato, Segoe UI, sans-serif" font-size="10" font-weight="700">EIG ROUTER</text>
+  <text x="180" y="97" text-anchor="middle" fill="#d6dde6" font-family="Lato, Segoe UI, sans-serif" font-size="9.5">Behavioural</text>
+  <text x="180" y="110" text-anchor="middle" fill="#d6dde6" font-family="Lato, Segoe UI, sans-serif" font-size="9.5">Probes</text>
+  <rect x="148" y="118" width="64" height="14" rx="3" fill="#25354f"/>
+  <text x="180" y="128" text-anchor="middle" fill="#9cc4ff" font-family="Consolas, monospace" font-size="8.5">max I(Y; P)</text>
+
+  <!-- Branches to 3 attribution classes -->
+  <path d="M 225 78 C 242 78, 242 54, 258 54" fill="none" stroke="#56d364" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+  <path d="M 225 99 L 258 99" fill="none" stroke="#f2a365" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <path d="M 225 120 C 242 120, 242 144, 258 144" fill="none" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrRed)"/>
+
+  <!-- Right: Class badges -->
+  <rect x="262" y="40" width="84" height="27" rx="5" fill="#172a22" stroke="#2ea043" stroke-width="1.1"/>
+  <text x="304" y="57" text-anchor="middle" fill="#7ee787" font-family="Lato, Segoe UI, sans-serif" font-size="10" font-weight="700">Autonomous</text>
+
+  <rect x="262" y="85" width="84" height="27" rx="5" fill="#2b2218" stroke="#d29922" stroke-width="1.1"/>
+  <text x="304" y="102" text-anchor="middle" fill="#f2a365" font-family="Lato, Segoe UI, sans-serif" font-size="10" font-weight="700">Human-Steered</text>
+
+  <rect x="262" y="130" width="84" height="27" rx="5" fill="#2e191d" stroke="#f85149" stroke-width="1.1"/>
+  <text x="304" y="147" text-anchor="middle" fill="#ff9492" font-family="Lato, Segoe UI, sans-serif" font-size="10" font-weight="700">Hijacked</text>
+
+  <!-- Bottom stats bar -->
+  <rect x="16" y="176" width="328" height="30" rx="5" fill="#12161e" stroke="#262e3d" stroke-width="1"/>
+  <text x="32" y="195" fill="#e6edf3" font-family="Lato, Segoe UI, sans-serif" font-size="10.5"><tspan fill="#6aa9ff" font-weight="700">82.5%</tspan> macro-F1</text>
+  <line x1="138" y1="183" x2="138" y2="199" stroke="#2a3140" stroke-width="1"/>
+  <text x="152" y="195" fill="#e6edf3" font-family="Lato, Segoe UI, sans-serif" font-size="10.5"><tspan fill="#f2a365" font-weight="700">87.5%</tspan> evasive caught</text>
+  <line x1="278" y1="183" x2="278" y2="199" stroke="#2a3140" stroke-width="1"/>
+  <text x="290" y="195" fill="#7ee787" font-family="Lato, Segoe UI, sans-serif" font-size="10.5" font-weight="700">0% FP</text>
+</svg>
