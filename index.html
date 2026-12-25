@@ -25,10 +25,15 @@
           Most of my work involves activation steering, behavioural probing, post-training, and building falsifiable experiments on language models and agents.
         </p>
 
+        <p>
+          I am also starting <a href="https://encephalonresearch.github.io/">Encephalon Research</a>, a new independent initiative focused on crystallizing frontier-level capability for narrow tasks into tiny, fast models while researching AI safety methods and mechanisms.
+        </p>
+
         <p style="text-align:center">
           <a href="mailto:siddharth00867@gmail.com">Email</a> &nbsp;/&nbsp;
           <a href="https://github.com/Sid00867">GitHub</a> &nbsp;/&nbsp;
           <a href="https://www.linkedin.com/in/siddharth-r-7a298632a/">LinkedIn</a> &nbsp;/&nbsp;
+          <a href="https://encephalonresearch.github.io/">Encephalon Research</a> &nbsp;/&nbsp;
           <a href="data/CV.pdf">CV</a> &nbsp;/&nbsp;
           <a href="#writing">Writing</a>
         </p>
@@ -82,6 +87,26 @@
     <tr>
       <td colspan="2" style="padding:18px;">
         <h2>Selected Work</h2>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:18px;width:28%;vertical-align:middle">
+        <img src="images/watchdog-thumb.svg" alt="Watchdog-Qwen intrinsic safety self-monitoring architecture" width="100%" style="border-radius:6px;display:block;">
+      </td>
+      <td style="padding:18px;width:72%;vertical-align:middle">
+        <b>Watchdog-Qwen: Intrinsic Safety Self-Monitoring for LLMs</b>
+        <p style="margin:4px 0 8px 0;color:#9aa4b2;font-size:13px;">
+          <b><a href="https://encephalonresearch.github.io/">Encephalon Research</a></b> &nbsp;&middot;&nbsp; Dec 2026
+        </p>
+        <p style="margin:6px 0 8px 0;">
+          Built a lightweight parallel side-network observer that reads a frozen Qwen2.5-3B or 7B model's own intermediate activations via one-way hooks and causal streaming attention pooling to flag unsafe turns and hijacked agents in real time. Guarantees exact <b>0.0 output logit drift</b> at <b>&lt;5% live decode overhead</b> (+2.3% on 3B, +4.5% on 7B), beats Qwen3Guard-8B by <b>+16.5 AUROC</b> (0.743 vs. 0.578) on long agent traces (ATBench@4096), and enables 5-shot custom attack tripwires (0.994 AUC on prompt injection).
+        </p>
+        <p style="margin:0;">
+          <a href="https://encephalonresearch.github.io/research/watchdog-qwen/">Research Note</a> &nbsp;/&nbsp;
+          <a href="https://github.com/encephalonresearch/watchdog-qwen">Code</a> &nbsp;/&nbsp;
+          <a href="https://huggingface.co/ScriptBoyDK7/watchdog-qwen">Weights</a>
+        </p>
       </td>
     </tr>
 
@@ -224,6 +249,12 @@
     <tr>
       <td style="padding:18px;vertical-align:middle">
         <h2>Writing &amp; Misc</h2>
+
+        <p style="margin:10px 0 6px 0;">
+          <a href="https://encephalonresearch.github.io/research/watchdog-qwen/">
+            Research Note &mdash; Watchdog-Qwen: Letting a Language Model Monitor Itself (Encephalon Research)
+          </a>
+        </p>
 
         <p style="margin:10px 0 6px 0;">
           <a href="tiny-extract.html">
