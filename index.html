@@ -21,12 +21,12 @@
         </p>
 
         <p>
-          I am a CS undergrad @ SRMIST focused on mechanistic interpretability, agent attribution, and model evaluation.
-          Most of my work involves activation steering, behavioural probing, post-training, and building falsifiable experiments on language models and agents.
+          I am a CS undergrad @ SRMIST working on mechanistic interpretability, AI safety, and model evaluation.
+          I like running falsifiable experiments on how language models and agents behave &mdash; from activation steering to live safety monitoring.
         </p>
 
         <p>
-          I am also starting <a href="https://encephalonresearch.github.io/">Encephalon Research</a>, a new independent initiative focused on crystallizing frontier-level capability for narrow tasks into tiny, fast models while researching AI safety methods and mechanisms.
+          I recently started <a href="https://encephalonresearch.github.io/">Encephalon Research</a>, an independent initiative building tiny, fast models for narrow tasks and researching practical AI safety methods.
         </p>
 
         <p style="text-align:center">
@@ -95,12 +95,12 @@
         <img src="images/watchdog-thumb.jpg" alt="Watchdog-Qwen intrinsic safety self-monitoring illustration" width="100%" style="border-radius:6px;display:block;border:1px solid rgba(255,255,255,0.08);">
       </td>
       <td style="padding:18px;width:72%;vertical-align:middle">
-        <b>Watchdog-Qwen: Intrinsic Safety Self-Monitoring for LLMs</b>
+        <b>Watchdog-Qwen: Letting a Language Model Monitor Itself</b>
         <p style="margin:4px 0 8px 0;color:#9aa4b2;font-size:13px;">
           <b><a href="https://encephalonresearch.github.io/">Encephalon Research</a></b> &nbsp;&middot;&nbsp; Dec 2026
         </p>
         <p style="margin:6px 0 8px 0;">
-          Built a lightweight parallel side-network observer that reads a frozen Qwen2.5-3B or 7B model's own intermediate activations via one-way hooks and causal streaming attention pooling to flag unsafe turns and hijacked agents in real time. Guarantees exact <b>0.0 output logit drift</b> at <b>&lt;5% live decode overhead</b> (+2.3% on 3B, +4.5% on 7B), beats Qwen3Guard-8B by <b>+16.5 AUROC</b> (0.743 vs. 0.578) on long agent traces (ATBench@4096), and enables 5-shot custom attack tripwires (0.994 AUC on prompt injection).
+          Attached a tiny passive observer to a frozen Qwen2.5 (3B/7B) model so it can catch unsafe turns and hijacked agents by listening to its own internal layers &mdash; no external guardrail model needed. Adds <b>under 5% latency</b> with <b>zero change to the model's outputs</b>, and beats Qwen3Guard-8B by <b>+16.5 AUROC</b> on long multi-step agent traces.
         </p>
         <p style="margin:0;">
           <a href="https://encephalonresearch.github.io/research/watchdog-qwen/">Research Note</a> &nbsp;/&nbsp;
@@ -120,7 +120,7 @@
           <b>Apart Research</b> &mdash; <em>Rogue AI: Early Warning &amp; Attribution Hackathon</em> &nbsp;&middot;&nbsp; Dec 2026
         </p>
         <p style="margin:6px 0 8px 0;">
-          Built a host-side behavioural probing framework to classify whether a live agent session is autonomous, human-steered, or hijacked, evolving application-specific probes offline and routing them by expected information gain. Reached <b>82.5% held-out macro-F1</b> across models and environments, catching <b>87.5%</b> of deliberately evasive agents with none misclassified as human-steered.
+          Built a live probing framework that tells whether an active AI agent is acting on its own, being steered by a human, or hijacked &mdash; by choosing the most informative follow-up probe on the fly. Hit <b>82.5% held-out macro-F1</b> across models and caught <b>87.5%</b> of deliberately evasive agents with zero false human-steered flags.
         </p>
       </td>
     </tr>
@@ -135,7 +135,7 @@
           <b>Lexsi Labs AI Safety Hackathon</b> &nbsp;&middot;&nbsp; Nov 2026
         </p>
         <p style="margin:6px 0 8px 0;">
-          Investigated whether multi-dimensional PCA subspaces beat single difference-in-means steering vectors, and falsified the hypothesis once matched to the same per-layer activation shift: the geometric operator (projection vs. addition) drives alignment gains more than subspace rank. Projecting out the refusal direction cut false refusals from <b>70.5% to 14.8%</b> while keeping harmful-request refusal intact.
+          Tested whether multi-dimensional steering subspaces beat simple single-vector steering, and showed the answer is no once you match the size of the edit: <em>how</em> you edit activations (projecting out vs. adding) matters more than subspace rank. Projecting out the refusal direction cut false refusals from <b>70.5% to 14.8%</b> while keeping real refusals intact.
         </p>
         <p style="margin:0;">
           <a href="steering.html">Results Writeup</a> &nbsp;/&nbsp;
@@ -154,7 +154,7 @@
           SFT + GRPO Post-Training &nbsp;&middot;&nbsp; Dec 2026
         </p>
         <p style="margin:6px 0 8px 0;">
-          Post-trained a compact multimodal model via full-parameter SFT and verifiable-reward GRPO on a single GPU for under <b>$20</b> as a fast, low-latency &ldquo;System 1&rdquo; extraction engine. <b>Topped the Structured Output Benchmark (SOB) leaderboard</b> with <b>100%</b> text JSON parseability.
+          Post-trained a tiny 0.8B multimodal model on a single GPU for under <b>$20</b> to turn messy text, images, and audio into strict JSON at low latency. <b>Ranked #1 on the Structured Output Benchmark (SOB)</b> with <b>100%</b> text JSON parseability.
         </p>
         <p style="margin:0;">
           <a href="tiny-extract.html">Results Writeup</a> &nbsp;/&nbsp;
